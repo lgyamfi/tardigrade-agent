@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="128" height="128" role="img" aria-label="tardigrade">
+  <defs>
+    <linearGradient id="td-body" x1="0.2" y1="0" x2="0.7" y2="1">
+      <stop offset="0" stop-color="#6fb069"/>
+      <stop offset="0.5" stop-color="#4a8a54"/>
+      <stop offset="1" stop-color="#2f6139"/>
+    </linearGradient>
+    <linearGradient id="td-head" x1="0.2" y1="0" x2="0.8" y2="1">
+      <stop offset="0" stop-color="#7cbb74"/>
+      <stop offset="1" stop-color="#3c7746"/>
+    </linearGradient>
+    <linearGradient id="td-legg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#579a5b"/>
+      <stop offset="1" stop-color="#2b5433"/>
+    </linearGradient>
+    <linearGradient id="td-sheen" x1="0" y1="0" x2="0.2" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity="0.4"/>
+      <stop offset="0.6" stop-color="#ffffff" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <!-- legs (behind body) -->
+    <g fill="none" stroke="url(#td-legg)" stroke-width="7">
+      <path d="M46 88 L44 104"/>
+      <path d="M64 92 L63 108"/>
+      <path d="M82 92 L83 108"/>
+      <path d="M99 88 L102 103"/>
+    </g>
+    <!-- claws -->
+    <g fill="none" stroke="#234b2c" stroke-width="2">
+      <path d="M44 104 l-3 4 M44 104 l3 4"/>
+      <path d="M63 108 l-3 4 M63 108 l3 4"/>
+      <path d="M83 108 l-3 4 M83 108 l3 4"/>
+      <path d="M102 103 l-3 4 M102 103 l3 4"/>
+    </g>
+    <!-- plump segmented body -->
+    <path fill="url(#td-body)" stroke="#244d2f" stroke-width="1"
+      d="M34 66 C34 48 48 38 66 38 C90 38 106 50 106 70 C106 88 92 98 70 98 C48 98 34 86 34 66 Z"/>
+    <!-- segment plates -->
+    <g fill="none" stroke="#244d2f" stroke-width="1.1" opacity="0.55">
+      <path d="M56 40 C52 56 52 78 58 96"/>
+      <path d="M72 39 C69 56 69 80 74 97"/>
+      <path d="M88 43 C86 58 86 80 90 94"/>
+    </g>
+    <!-- cuticle sheen -->
+    <path fill="url(#td-sheen)"
+      d="M40 60 C42 48 54 42 68 42 C82 42 92 48 96 58 C86 50 74 48 62 51 C52 53.5 45 56 40 60 Z"/>
+    <!-- head / snout -->
+    <path fill="url(#td-head)" stroke="#244d2f" stroke-width="1"
+      d="M34 66 C26 66 21 60 22 53 C23 46 30 43 37 45 C44 47 46 54 44 61 C43 65 39 66 34 66 Z"/>
+    <!-- terminal mouth ring -->
+    <circle cx="25" cy="55" r="4.2" fill="#2b5a35" stroke="#1f4128" stroke-width="1"/>
+    <circle cx="25" cy="55" r="1.6" fill="#173020"/>
+    <!-- eye spot -->
+    <circle cx="39" cy="53" r="2.4" fill="#1f3a22"/>
+    <circle cx="38.2" cy="52" r="0.8" fill="#eaf2d0" opacity="0.9"/>
+  </g>
+</svg>

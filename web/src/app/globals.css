@@ -1,0 +1,406 @@
+@import "tailwindcss";
+
+/* ============================================================
+   tardigrade — design tokens
+   A warm editorial surface for a developer tool. Two accents,
+   held with discipline: rust (the failure signal — exit codes,
+   the line that gets removed) and moss (the tardigrade, the
+   diagnosis, the line that gets added). Separation comes from
+   tint bands, not decorative borders.
+   ============================================================ */
+
+@theme {
+  --color-paper: #ffffff;      /* main surface */
+  --color-paper-2: #f6f6f5;    /* recessed band */
+  --color-paper-3: #ededec;    /* deeper recess / hover */
+  --color-hair: #e6e6e4;       /* the one hairline we allow */
+
+  --color-ink: #1a1a19;        /* near-black */
+  --color-ink-2: #52514e;      /* body */
+  --color-ink-3: #8a8a86;      /* captions / meta */
+
+  --color-rust: #bd5a37;       /* failure signal — exit codes, diff-minus */
+  --color-rust-soft: #d0784f;
+  --color-rust-wash: #f0e4d8;
+
+  --color-moss: #3f7a4a;       /* the tardigrade — diagnosis, diff-plus */
+  --color-moss-soft: #67a56b;
+  --color-moss-wash: #e4ecdf;
+
+  --color-code: #1c1a15;       /* dark warm code surface */
+  --color-code-2: #26231d;
+
+  --font-sans: "Google Sans Local", var(--ff-sans);
+  --font-mono: var(--ff-mono);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-x: clip;
+  }
+  body {
+    overflow-x: clip;
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.6;
+    letter-spacing: -0.006em;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+    }
+  }
+  ::selection {
+    background: var(--color-moss);
+    color: #fff;
+  }
+  a { color: inherit; text-decoration: none; }
+  :focus-visible {
+    outline: 2px solid var(--color-moss);
+    outline-offset: 2px;
+    border-radius: 2px;
+  }
+  h1, h2, h3 { letter-spacing: -0.02em; }
+}
+
+/* ---- display headings ---- */
+.font-display {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.02;
+}
+
+/* ---- mono eyebrow / label ---- */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--color-ink-3);
+}
+.mono {
+  font-family: var(--font-mono);
+  font-feature-settings: "liga" 0;
+}
+
+/* ---- layout rhythm ---- */
+.wrap {
+  width: 100%;
+  max-width: 1120px;
+  margin-inline: auto;
+  padding-inline: 28px;
+}
+.band { background: var(--color-paper-2); }
+.band-3 { background: var(--color-paper-3); }
+.rule { height: 1px; background: var(--color-hair); border: 0; }
+
+/* ---- pill (scheduler chips) ---- */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: var(--color-ink-2);
+  background: var(--color-paper-2);
+  padding: 5px 10px;
+  border-radius: 999px;
+  transition: color 0.18s, background 0.18s;
+}
+.pill:hover { background: var(--color-paper-3); color: var(--color-ink); }
+
+/* ---- hover-underline link ---- */
+.ul {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.25s ease;
+  padding-bottom: 1px;
+}
+.ul:hover { background-size: 100% 1px; }
+
+/* ============================================================
+   Shiki — dark warm code surface
+   ============================================================ */
+.shiki-card { max-width: 100%; min-width: 0; }
+.shiki-card .shiki-pre {
+  background: var(--color-code) !important;
+  padding: 16px 18px;
+  overflow-x: auto;
+  font-size: 13px;
+  line-height: 1.7;
+  font-family: var(--font-mono);
+}
+.shiki-card .shiki-pre code { font-family: var(--font-mono); }
+.shiki-card .shiki-pre,
+.code-scroll,
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.shiki-card .shiki-pre::-webkit-scrollbar,
+.code-scroll::-webkit-scrollbar,
+.no-scrollbar::-webkit-scrollbar {
+  width: 0; height: 0; display: none;
+}
+
+/* ============================================================
+   Docs prose
+   ============================================================ */
+.prose { font-size: 15px; line-height: 1.72; color: var(--color-ink-2); }
+.prose > *:first-child { margin-top: 0; }
+.prose p { margin: 1.05em 0; }
+.prose strong { color: var(--color-ink); font-weight: 600; }
+.prose a {
+  color: var(--color-rust);
+  background-image: linear-gradient(currentColor, currentColor);
+  background-size: 0% 1px;
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  transition: background-size 0.25s ease;
+  padding-bottom: 1px;
+}
+.prose a:hover { background-size: 100% 1px; }
+.prose h2 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: 1.5rem;
+  letter-spacing: -0.025em;
+  color: var(--color-ink);
+  margin: 2.4em 0 0.7em;
+  line-height: 1.1;
+  scroll-margin-top: 5rem;
+}
+.prose h3 {
+  font-size: 1.06rem;
+  font-weight: 600;
+  color: var(--color-ink);
+  margin: 2em 0 0.5em;
+  letter-spacing: -0.01em;
+  scroll-margin-top: 5rem;
+}
+.prose ul, .prose ol { margin: 1.05em 0; padding-left: 1.3em; }
+.prose li { margin: 0.35em 0; }
+.prose ul li::marker { color: var(--color-moss-soft); }
+.prose :not(pre) > code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+  background: var(--color-paper-3);
+  color: var(--color-rust);
+  padding: 0.12em 0.38em;
+  border-radius: 4px;
+}
+.prose blockquote {
+  margin: 1.4em 0;
+  padding: 0.2em 0 0.2em 1.1em;
+  border-left: 2px solid var(--color-moss-soft);
+  color: var(--color-ink-2);
+}
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.6em 0;
+  font-size: 13.5px;
+  display: block;
+  overflow-x: auto;
+}
+.prose thead th {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--color-ink-3);
+  text-align: left;
+  padding: 0 14px 8px 0;
+  font-weight: 500;
+  white-space: nowrap;
+}
+.prose tbody td {
+  padding: 8px 14px 8px 0;
+  vertical-align: top;
+  border-top: 1px solid var(--color-hair);
+}
+
+/* ============================================================
+   Motion — a single restrained reveal
+   ============================================================ */
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.rise { animation: rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+@keyframes blink {
+  0%, 50% { opacity: 1; }
+  50.01%, 100% { opacity: 0; }
+}
+.caret {
+  display: inline-block;
+  width: 8px;
+  height: 1.05em;
+  background: var(--color-moss-soft);
+  vertical-align: text-bottom;
+  animation: blink 1.1s steps(1) infinite;
+}
+
+/* ============================================================
+   The crawl scene — a water-film microcosmos at night.
+   Failed runs drift as distress-blinking motes (amber). The
+   tardigrade breathes, its legs paddle, its snout probes toward
+   the cursor — and when a failing run drifts close it reaches,
+   diagnoses it, and the mote resolves green in the log.
+   ============================================================ */
+
+/* drifting failed-run motes */
+.run {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: opacity 0.4s;
+  will-change: left, top;
+}
+.run-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--color-rust-soft);
+  box-shadow: 0 0 10px 2px rgba(208, 120, 79, 0.5);
+  animation: distress 2.4s ease-in-out infinite;
+}
+.run-label {
+  font-size: 11px;
+  color: #8b8577;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+}
+/* a failing run: urgent double-blink, like a job flatlining */
+@keyframes distress {
+  0%, 100% { opacity: 0.3; box-shadow: 0 0 4px 1px rgba(208, 120, 79, 0.2); }
+  8% { opacity: 1; box-shadow: 0 0 15px 4px rgba(216, 130, 90, 0.7); }
+  16% { opacity: 0.4; box-shadow: 0 0 5px 1px rgba(208, 120, 79, 0.25); }
+  24% { opacity: 0.95; box-shadow: 0 0 12px 3px rgba(216, 130, 90, 0.6); }
+  40%, 92% { opacity: 0.28; }
+}
+.run-caught {
+  animation: caught 0.55s ease-out both;
+}
+@keyframes caught {
+  0% { transform: scale(1); opacity: 1; filter: none; }
+  30% { transform: scale(1.5); opacity: 1; filter: brightness(1.6) hue-rotate(75deg); }
+  100% { transform: scale(0.2); opacity: 0; }
+}
+
+/* water caustics shimmer */
+.shimmer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(60% 40% at 25% 30%, rgba(120, 170, 150, 0.06), transparent 70%),
+    radial-gradient(50% 35% at 75% 60%, rgba(120, 170, 150, 0.05), transparent 70%);
+  animation: shimmer 22s ease-in-out infinite alternate;
+}
+@keyframes shimmer {
+  from { transform: translateX(-2%) scale(1); opacity: 0.7; }
+  to { transform: translateX(2%) scale(1.05); opacity: 1; }
+}
+
+/* drifting spores / detritus */
+.spore {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  border-radius: 999px;
+  background: rgba(200, 220, 190, 0.35);
+  animation: spore-drift 17s linear infinite;
+}
+@keyframes spore-drift {
+  0% { transform: translate(0, 0); opacity: 0; }
+  15% { opacity: 0.5; }
+  85% { opacity: 0.35; }
+  100% { transform: translate(16px, -54px); opacity: 0; }
+}
+
+/* micro-particles suspended in the film */
+.speck {
+  position: absolute;
+  border-radius: 999px;
+  background: #dfe6cf;
+  opacity: 0.22;
+  animation: twinkle 4s ease-in-out infinite;
+}
+@keyframes twinkle {
+  0%, 100% { opacity: 0.1; }
+  50% { opacity: 0.5; }
+}
+
+/* moss fronds swaying in the current */
+.moss-sway-a { animation: moss-wind 7s ease-in-out infinite; transform-origin: bottom; }
+.moss-sway-b { animation: moss-wind 10s ease-in-out infinite reverse; transform-origin: bottom; }
+@keyframes moss-wind {
+  0%, 100% { transform: skewX(0deg); }
+  50% { transform: skewX(2.6deg); }
+}
+
+/* --- tardigrade anatomy --- */
+.td-idle { animation: td-amble 5.5s ease-in-out infinite; transform-origin: 60% 92%; }
+@keyframes td-amble {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-5px) rotate(-1.2deg); }
+}
+.td-reach { animation: td-lunge 0.7s cubic-bezier(0.2, 1.4, 0.4, 1) both; transform-origin: 60% 92%; }
+@keyframes td-lunge {
+  0% { transform: translateX(0) rotate(0deg); }
+  35% { transform: translateX(-30px) translateY(-6px) rotate(-6deg); }
+  100% { transform: translateX(0) rotate(0deg); }
+}
+.td-breathe { animation: td-breathe 4.6s ease-in-out infinite; transform-box: view-box; transform-origin: 82px 74px; }
+@keyframes td-breathe {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02, 1.035); }
+}
+/* each leg pair paddles on its own offset */
+.td-leg { transform-box: view-box; animation: td-paddle 1.7s ease-in-out infinite; }
+.td-leg-1 { transform-origin: 44px 92px; animation-delay: 0s; }
+.td-leg-2 { transform-origin: 62px 96px; animation-delay: 0.22s; }
+.td-leg-3 { transform-origin: 82px 97px; animation-delay: 0.44s; }
+.td-leg-4 { transform-origin: 104px 94px; animation-delay: 0.66s; }
+@keyframes td-paddle {
+  0%, 100% { transform: rotate(-7deg); }
+  50% { transform: rotate(8deg); }
+}
+.td-snout { transition: transform 0.3s ease-out; transform-box: view-box; transform-origin: 40px 74px; }
+.td-claw { transform-box: view-box; transform-origin: 34px 78px; transition: transform 0.4s ease-out; }
+.td-svg.td-cock .td-claw { transform: rotate(-14deg); transition: transform 0.24s ease-in; }
+.td-svg.td-strike .td-claw { transform: rotate(12deg); transition: transform 0.11s cubic-bezier(0.2, 1.6, 0.4, 1); }
+
+/* the diagnostic probe arc */
+.probe-arc {
+  stroke-dasharray: 600;
+  stroke-dashoffset: 600;
+  animation: arc-whip 0.5s ease-out both;
+  filter: drop-shadow(0 0 4px rgba(103, 165, 107, 0.7));
+}
+@keyframes arc-whip {
+  0% { stroke-dashoffset: 600; opacity: 1; }
+  45% { stroke-dashoffset: 0; opacity: 1; }
+  100% { stroke-dashoffset: 0; opacity: 0; }
+}
+.probe-tip { animation: tip-flash 0.5s ease-out both; }
+@keyframes tip-flash {
+  0%, 35% { opacity: 0; }
+  55% { opacity: 1; }
+  100% { opacity: 0; }
+}
