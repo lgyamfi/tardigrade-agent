@@ -1,0 +1,15 @@
+[project]
+name = "tardigrade-agent"
+version = "0.1.0"
+description = "An agent that reads your Nextflow run's logs, tells you why it failed, and patches the config."
+requires-python = ">=3.10"
+
+[project.scripts]
+tardigrade = "tardigrade.cli:main"
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["tardigrade*"]

@@ -1,0 +1,66 @@
+Jul-11 22:04:07.821 [main] DEBUG nextflow.cli.Launcher - Cli options: run main.nf -profile slurm -resume
+Jul-11 22:04:07.902 [main] INFO  nextflow.cli.CmdRun - N E X T F L O W  ~  version 24.04.4
+Jul-11 22:04:08.115 [main] INFO  nextflow.Session - Session UUID: 3f2c9a4e-1b7d-4a2e-9c3f-8e6d2a1b5c90
+Jul-11 22:04:08.116 [main] INFO  nextflow.Session - Run name: friendly_hopper
+Jul-11 22:04:09.203 [main] INFO  nextflow.executor.Executor - [warm up] executor > slurm
+Jul-11 22:04:09.450 [main] INFO  nextflow.Session - Launching `main.nf` [friendly_hopper] DSL2 - revision: a1b2c3d4e5
+Jul-11 22:04:12.671 [Task submitter] INFO  nextflow.Session - [4a/8f21c3] Submitted process > TRIM_READS (sample_07)
+Jul-11 22:04:12.812 [Task submitter] INFO  nextflow.Session - [9c/1d5a2e] Submitted process > TRIM_READS (sample_12)
+Jul-11 22:06:41.230 [Task submitter] INFO  nextflow.Session - [6b/2e9f10] Submitted process > ALIGN_STAR (sample_07)
+Jul-11 22:06:42.005 [Task submitter] INFO  nextflow.Session - [7d/3fa021] Submitted process > ALIGN_STAR (sample_12)
+Jul-11 22:41:33.882 [Task monitor] ERROR nextflow.processor.TaskProcessor - Error executing process > 'ALIGN_STAR (sample_07)'
+
+Caused by:
+  Process `ALIGN_STAR (sample_07)` terminated with an error exit status (137)
+
+Command executed:
+
+  STAR \
+    --genomeDir /ref/star_index_grch38 \
+    --readFilesIn sample_07.trimmed_1.fastq sample_07.trimmed_2.fastq \
+    --runThreadN 8 \
+    --outSAMtype BAM SortedByCoordinate
+
+Command exit status:
+  137
+
+Command output:
+  (empty)
+
+Command error:
+  slurmstepd: error: Detected 1 oom-kill event(s) in step 48213.batch cgroup.
+  srun: error: node042: task 0: Out Of Memory
+  .command.sh: line 4:    82 Killed  STAR --genomeDir /ref/star_index_grch38 --readFilesIn sample_07.trimmed_1.fastq sample_07.trimmed_2.fastq --runThreadN 8 --outSAMtype BAM SortedByCoordinate
+
+Work dir:
+  /scratch/proj/work/6b/2e9f10a1b2c3d4e5f6a7b8c9d0e1f2a3
+
+Tip: view the complete command output by changing to the process work dir and viewing file '.command.out'
+Jul-11 22:47:02.114 [Task submitter] INFO  nextflow.Session - [2a/77c810] Submitted process > MARK_DUPLICATES (sample_12)
+Jul-11 23:58:19.440 [Task monitor] ERROR nextflow.processor.TaskProcessor - Error executing process > 'CALL_VARIANTS (sample_12)'
+
+Caused by:
+  Process `CALL_VARIANTS (sample_12)` terminated with an error exit status (143)
+
+Command executed:
+
+  gatk HaplotypeCaller \
+    -R /ref/grch38.fa \
+    -I sample_12.markdup.bam \
+    -O sample_12.g.vcf.gz \
+    -ERC GVCF
+
+Command exit status:
+  143
+
+Command output:
+  (empty)
+
+Command error:
+  slurmstepd: error: *** JOB 48391 ON node017 CANCELLED AT 2026-07-11T23:58:19 DUE TO TIME LIMIT ***
+
+Work dir:
+  /scratch/proj/work/9f/4b1c02d3e4f5a6b7c8d9e0f1a2b3c4d5
+
+Tip: view the complete command output by changing to the process work dir and viewing file '.command.out'
+Jul-12 00:01:44.209 [main] INFO  nextflow.Session - Execution cancelled -- Finishing pending tasks before exit
